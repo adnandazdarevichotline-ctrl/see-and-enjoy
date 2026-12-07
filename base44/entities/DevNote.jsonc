@@ -1,0 +1,81 @@
+{
+  "name": "DevNote",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Project this note belongs to"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short note title"
+    },
+    "content": {
+      "type": "string",
+      "description": "Development note body"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "feature",
+        "fix",
+        "refactor",
+        "decision",
+        "milestone"
+      ],
+      "enumColors": [
+        "blue",
+        "red",
+        "purple",
+        "yellow",
+        "green"
+      ],
+      "default": "feature",
+      "description": "Type of development note"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

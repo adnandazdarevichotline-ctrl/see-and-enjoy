@@ -1,0 +1,93 @@
+{
+  "name": "ChatMessage",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Project this message belongs to"
+    },
+    "assistant": {
+      "type": "string",
+      "description": "Specialized MITROX assistant this message belongs to"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "enumColors": [
+        "gray",
+        "blue"
+      ],
+      "description": "Who wrote the message"
+    },
+    "content": {
+      "type": "string",
+      "description": "Message body"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "build",
+        "explain",
+        "debug",
+        "improve"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "red",
+        "yellow"
+      ],
+      "default": "build",
+      "description": "Assistant mode used for this message"
+    }
+  },
+  "required": [
+    "project_id",
+    "role",
+    "content"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
